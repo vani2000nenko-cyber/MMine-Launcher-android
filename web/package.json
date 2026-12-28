@@ -1,0 +1,23 @@
+{
+  "name": "mmine-launcher-android-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MMine Launcher Lite UI for Android WebView (ported from MMine-Launcher)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:controls": "vite --host 0.0.0.0 --open /controls.html",
+    "build": "vite build",
+    "build:android": "vite build && node scripts/copy-to-assets.mjs",
+    "test": "node --test test/lite-bridge.test.mjs test/lite-defaults.test.mjs test/mobile-controls.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MMine Mobile</string>
+    <string name="game_loading">Подготовка к запуску…</string>
+    <string name="import_mod_title">Выберите файл мода (.jar)</string>
+    <string name="import_world_title">Выберите архив мира (.zip)</string>
+    <string name="import_failed">Импорт не удался</string>
+    <string name="import_done">Импорт завершён</string>
+</resources>
