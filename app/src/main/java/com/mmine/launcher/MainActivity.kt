@@ -6,11 +6,13 @@ import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.webkit.WebViewAssetLoader
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -24,7 +26,7 @@ import org.json.JSONObject
  *
  * Security notes:
  * - `allowFileAccessFromFileURLs` and `allowUniversalAccessFromFileURLs` are disabled.
- * - Only `file:///android_asset/mmine/` is loaded into the WebView; external URLs
+ * - Only `https://appassets.androidplatform.net/assets/mmine/` is loaded into the WebView; external URLs
  *   are rejected inside [WebViewClient.shouldOverrideUrlLoading].
  */
 class MainActivity : AppCompatActivity() {
@@ -32,6 +34,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var bridge: MMineBridge
     private lateinit var storage: InstanceStorage
+
+    // ES-module bundles (Vite) are blocked over file:// by WebView (CORS), so the
+    // assets are served from a virtual https origin instead.
+    private val assetLoader by lazy {
+        WebViewAssetLoader.Builder()
+            .setDomain(ASSET_DOMAIN)
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+    }
 
     private var pendingImportType: String = ""
     private var pendingImportLoader: String = ""
@@ -90,7 +101,7 @@ class MainActivity : AppCompatActivity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             databaseEnabled = true
-            allowFileAccess = true
+            allowFileAccess = false
             allowContentAccess = false
             allowFileAccessFromFileURLs = false
             allowUniversalAccessFromFileURLs = false
@@ -105,6 +116,11 @@ class MainActivity : AppCompatActivity() {
 
         webView.webChromeClient = WebChromeClient()
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? = request?.url?.let { assetLoader.shouldInterceptRequest(it) }
+
             override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?
@@ -173,7 +189,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        const val ASSET_BASE_URL = "file:///android_asset/mmine/"
+        const val ASSET_DOMAIN = "appassets.androidplatform.net"
+        const val ASSET_BASE_URL = "https://$ASSET_DOMAIN/assets/mmine/"
         const val ASSET_INDEX_URL = "${ASSET_BASE_URL}index.html"
     }
 }

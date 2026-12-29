@@ -9,6 +9,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
 
 /**
  * Landscape fullscreen game screen.
@@ -36,13 +40,23 @@ class GameActivity : AppCompatActivity() {
         with(overlayView.settings) {
             javaScriptEnabled = true
             domStorageEnabled = false
-            allowFileAccess = true
+            allowFileAccess = false
             allowFileAccessFromFileURLs = false
             allowUniversalAccessFromFileURLs = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             setSupportZoom(false)
             builtInZoomControls = false
             displayZoomControls = false
+        }
+        val assetLoader = WebViewAssetLoader.Builder()
+            .setDomain(MainActivity.ASSET_DOMAIN)
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+        overlayView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? = request?.url?.let { assetLoader.shouldInterceptRequest(it) }
         }
         overlayView.addJavascriptInterface(ControlInputBridge(), "GameControlBridge")
         overlayView.loadUrl(MainActivity.ASSET_BASE_URL + "controls.html")
