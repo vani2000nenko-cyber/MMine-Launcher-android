@@ -1,0 +1,154 @@
+/* Touch overlay styled after the Minecraft touch layout in the reference
+ * screenshot: translucent grey squares with dark pixel icons, D-pad cross on
+ * the left, jump on the right, three buttons top-centre, 9-slot hotbar at
+ * the bottom. Hearts / hunger / XP are game HUD and are not drawn here. */
+.mobile-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  --mc-size: clamp(44px, 7.2vw, 100px);
+  --mc-edge: clamp(14px, 2vw, 32px);
+  --mc-bottom: clamp(15px, 4vh, 35px);
+  --mc-hotbar: clamp(30px, 4.6vw, 52px);
+}
+.mc-menu,
+.mc-dpad,
+.mc-jump,
+.mc-hotbar {
+  position: absolute;
+  pointer-events: none;
+  display: grid;
+}
+.mc-menu {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  grid-template-columns: repeat(3, clamp(34px, 3vw, 46px));
+  gap: 4px;
+}
+.mc-dpad {
+  left: var(--mc-edge);
+  bottom: calc(var(--mc-bottom) + var(--mc-hotbar) + 10px);
+  grid-template-columns: repeat(3, var(--mc-size));
+  grid-template-rows: repeat(3, var(--mc-size));
+  gap: 0;
+}
+.mc-jump {
+  right: calc(var(--mc-edge) + 7vw);
+  bottom: calc(var(--mc-bottom) + var(--mc-hotbar) + 10px + var(--mc-size));
+  width: var(--mc-size);
+  height: var(--mc-size);
+}
+.mc-hotbar {
+  left: 50%;
+  bottom: var(--mc-bottom);
+  transform: translateX(-50%);
+  grid-template-columns: repeat(9, var(--mc-hotbar));
+  gap: 2px;
+}
+.mc-control {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 15%;
+  border: 4px solid rgba(25, 28, 25, 0.85);
+  border-radius: 2px;
+  background: rgba(190, 195, 190, 0.38);
+  box-shadow: inset 0 0 0 3px rgba(225, 230, 225, 0.18);
+  color: rgba(30, 34, 30, 0.9);
+}
+.mc-control.is-pressed {
+  background: rgba(235, 240, 235, 0.65);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.mc-control:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.mc-control svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  image-rendering: pixelated;
+}
+.mc-arrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.15));
+}
+.mc-arrow-up {
+  border-width: 0 24px 26px;
+  border-color: transparent transparent currentColor;
+}
+.mc-arrow-down {
+  border-width: 26px 24px 0;
+  border-color: currentColor transparent transparent;
+}
+.mc-arrow-left {
+  border-width: 24px 26px 24px 0;
+  border-color: transparent currentColor transparent transparent;
+}
+.mc-arrow-right {
+  border-width: 24px 0 24px 26px;
+  border-color: transparent transparent transparent currentColor;
+}
+.mc-forward {
+  grid-area: 1 / 2;
+}
+.mc-left {
+  grid-area: 2 / 1;
+}
+.mc-sneak {
+  grid-area: 2 / 2;
+}
+.mc-right {
+  grid-area: 2 / 3;
+}
+.mc-back {
+  grid-area: 3 / 2;
+}
+.mc-slot {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  height: var(--mc-hotbar);
+  margin: 0;
+  padding: 0;
+  border: 2px solid rgba(200, 205, 200, 0.6);
+  border-radius: 2px;
+  background: rgba(20, 22, 20, 0.45);
+}
+.mc-slot.is-selected {
+  border: 3px solid #ffffff;
+  background: rgba(60, 64, 60, 0.5);
+}
+.mc-slot.is-pressed {
+  background: rgba(235, 240, 235, 0.5);
+}
+.mc-slot:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .mc-control {
+    border-width: 3px;
+  }
+  .mc-arrow {
+    transform: scale(0.65);
+  }
+  .mc-menu .mc-control {
+    padding: 12%;
+  }
+}

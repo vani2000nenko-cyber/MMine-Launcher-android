@@ -1,0 +1,71 @@
+/* Fake game scene for the controls preview: sky, sun, ground. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+.preview-scene {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, 0.95) 0 42px, transparent 43px),
+    linear-gradient(#6db3f2 0 55%, #8d8d8d 55% 100%);
+}
+.preview-scene::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 14px);
+  pointer-events: none;
+}
+.preview-hud {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+  z-index: 5;
+}
+.preview-hearts {
+  color: #e33;
+}
+.preview-log {
+  position: absolute;
+  left: 10px;
+  top: 44px;
+  max-width: 260px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #d8ffd0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  z-index: 20;
+}
+.preview-note {
+  position: absolute;
+  right: 10px;
+  top: 44px;
+  max-width: 240px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #e8f0e8;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+  z-index: 20;
+}
+@media (max-width: 700px) {
+  .preview-note {
+    display: none;
+  }
+}

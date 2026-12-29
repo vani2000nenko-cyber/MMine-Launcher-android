@@ -1,0 +1,15 @@
+# Node / Vite
+node_modules/
+web/node_modules/
+web/dist/
+
+# Gradle / Android
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+*.keystore
+*.jks
